@@ -17,7 +17,8 @@ export default function Home() {
   const [aviationLoading, setAviationLoading] = useState(false);
   const [aviationError, setAviationError] = useState<string | null>(null);
   const [selectedAirport, setSelectedAirport] = useState<string>('');
-  const [dataAge, setDataAge] = useState<string | null>(null);
+  const [fetchedAt, setFetchedAt] = useState<string | null>(null);
+  const [now, setNow] = useState(() => new Date());
 
   const fetchAviationWeather = useCallback(async (location: string, runway?: number) => {
     setAviationLoading(true);
@@ -35,7 +36,8 @@ export default function Home() {
 
       setAviationData(data);
       setSelectedAirport(location);
-      setDataAge(dataAgeLabel(file.fetchedAt, new Date()));
+      setFetchedAt(file.fetchedAt);
+      setNow(new Date());
 
       if (typeof window !== 'undefined') {
         localStorage.setItem('lastAirport', location);
@@ -43,7 +45,7 @@ export default function Home() {
     } catch (err) {
       setAviationError(err instanceof Error ? err.message : 'Failed to load aviation weather');
       setAviationData(null);
-      setDataAge(null);
+      setFetchedAt(null);
     } finally {
       setAviationLoading(false);
     }
@@ -73,6 +75,13 @@ export default function Home() {
       fetchAviationWeather(savedAirport);
     }
   }, [fetchAviationWeather]);
+
+  // Recount the data age every minute, so a tab left open does not show old data as fresh.
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+  const dataAge = fetchedAt ? dataAgeLabel(fetchedAt, now) : null;
 
   const backgroundGradient = aviationData?.assessment
     ? getAviationGradient(aviationData.assessment.overall)

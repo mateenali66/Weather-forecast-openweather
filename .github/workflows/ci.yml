@@ -15,7 +15,21 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
+  # GitHub disables schedules in public repos after 60 days without activity.
+  # Re-enabling the workflow through the API resets that clock, without commits.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/ci.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build:
     runs-on: ubuntu-latest
     steps:
