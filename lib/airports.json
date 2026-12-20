@@ -1,0 +1,74 @@
+[
+  {
+    "icao": "CYYZ",
+    "name": "Toronto Pearson International",
+    "city": "Toronto",
+    "province": "ON"
+  },
+  {
+    "icao": "CYTZ",
+    "name": "Billy Bishop Toronto City",
+    "city": "Toronto",
+    "province": "ON"
+  },
+  {
+    "icao": "CYKZ",
+    "name": "Buttonville Municipal",
+    "city": "Markham",
+    "province": "ON"
+  },
+  {
+    "icao": "CYHM",
+    "name": "John C. Munro Hamilton International",
+    "city": "Hamilton",
+    "province": "ON"
+  },
+  {
+    "icao": "CYOO",
+    "name": "Oshawa Executive",
+    "city": "Oshawa",
+    "province": "ON"
+  },
+  {
+    "icao": "CYKF",
+    "name": "Region of Waterloo International",
+    "city": "Waterloo",
+    "province": "ON"
+  },
+  {
+    "icao": "CYOW",
+    "name": "Ottawa Macdonald-Cartier International",
+    "city": "Ottawa",
+    "province": "ON"
+  },
+  {
+    "icao": "CYUL",
+    "name": "Montreal Pierre Elliott Trudeau International",
+    "city": "Montreal",
+    "province": "QC"
+  },
+  {
+    "icao": "CYVR",
+    "name": "Vancouver International",
+    "city": "Vancouver",
+    "province": "BC"
+  },
+  {
+    "icao": "CYYC",
+    "name": "Calgary International",
+    "city": "Calgary",
+    "province": "AB"
+  },
+  {
+    "icao": "CYEG",
+    "name": "Edmonton International",
+    "city": "Edmonton",
+    "province": "AB"
+  },
+  {
+    "icao": "CYWG",
+    "name": "Winnipeg James Armstrong Richardson International",
+    "city": "Winnipeg",
+    "province": "MB"
+  }
+]

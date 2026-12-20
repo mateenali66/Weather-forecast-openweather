@@ -1,0 +1,11 @@
+{
+  "name": "weather-app",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "metar.mateen.tech", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
