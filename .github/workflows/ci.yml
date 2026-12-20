@@ -40,6 +40,11 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
+      - name: Check image sizes
+        # Plain-file hosting serves images as they are, so keep each under 400 KB.
+        run: |
+          big=$(find public -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" -o -iname "*.gif" -o -iname "*.avif" \) -size +400k)
+          if [ -n "$big" ]; then echo "::error::Images over 400 KB. Resize them before deploying:"; echo "$big"; exit 1; fi
       - run: npm run lint
         if: github.event_name != 'schedule'
       - run: npm test

@@ -13,28 +13,42 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WeatherApp - Beautiful Weather Forecasts",
-  description: "A beautiful, modern weather application with real-time forecasts, dynamic backgrounds, and 5-day predictions. Built with Next.js and OpenWeatherMap API.",
-  keywords: ["weather", "forecast", "weather app", "temperature", "humidity", "wind", "openweathermap"],
-  authors: [{ name: "Mateen Ali" }],
-  creator: "Mateen Ali",
+  metadataBase: new URL("https://metar.mateen.tech"),
+  title: "AviationWx | METAR, TAF and VFR Check for Canadian Airports",
+  description:
+    "Current METAR and TAF with a Cessna 172 VFR go, caution or no-go check for 11 Canadian airports, including Toronto Pearson, Billy Bishop and Waterloo. Updated hourly.",
+  keywords: ["METAR", "TAF", "VFR", "Cessna 172", "aviation weather", "Toronto Pearson", "Billy Bishop", "Waterloo airport", "CYYZ", "CYKF"],
+  authors: [{ name: "Mateen Ali Anjum", url: "https://mateen.tech" }],
+  creator: "Mateen Ali Anjum",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    title: "WeatherApp - Beautiful Weather Forecasts",
-    description: "A beautiful, modern weather application with real-time forecasts and dynamic backgrounds.",
-    siteName: "WeatherApp",
+    locale: "en_CA",
+    url: "/",
+    siteName: "AviationWx",
+    title: "AviationWx | METAR, TAF and VFR Check for Canadian Airports",
+    description: "METAR, TAF and a Cessna 172 VFR check for 11 Canadian airports, updated hourly.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "WeatherApp - Beautiful Weather Forecasts",
-    description: "A beautiful, modern weather application with real-time forecasts and dynamic backgrounds.",
+    title: "AviationWx | METAR, TAF and VFR Check for Canadian Airports",
+    description: "METAR, TAF and a Cessna 172 VFR check for 11 Canadian airports, updated hourly.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "AviationWx",
+  url: "https://metar.mateen.tech",
+  applicationCategory: "TravelApplication",
+  operatingSystem: "Any",
+  description: "METAR, TAF and a Cessna 172 VFR check for 11 Canadian airports, updated hourly.",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "CAD" },
+  author: { "@type": "Person", name: "Mateen Ali Anjum", url: "https://mateen.tech" },
+};
+
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -55,6 +69,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>
