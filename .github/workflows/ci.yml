@@ -12,7 +12,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy
+  # Pull requests queue on their own, so they never hold up the hourly data refresh.
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'deploy' }}
   cancel-in-progress: false
 
 permissions:
@@ -40,6 +41,7 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run lint
+        if: github.event_name != 'schedule'
       - run: npm test
       - run: npm run fetch-data
       - run: npm run build

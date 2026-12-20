@@ -41,6 +41,14 @@ describe('getAirportData', () => {
   });
 });
 
+describe('covered airports', () => {
+  it('no longer lists Buttonville (CYKZ), which closed in 2023', () => {
+    const icaos = CANADIAN_AIRPORTS.map((a) => a.icao);
+    expect(icaos).not.toContain('CYKZ');
+    expect(icaos).toHaveLength(11);
+  });
+});
+
 describe('dataAgeLabel', () => {
   const fetched = '2026-12-20T05:00:00.000Z';
   it('says how many minutes ago for fresh data', () => {
@@ -66,6 +74,28 @@ describe('buildAviationFile', () => {
     expect(built.airports.CYKF.metar).toEqual(metars[0]);
     expect(built.airports.CYKF.taf).toEqual(tafs[0]);
     expect(built.airports.CYYZ).toEqual({ metar: null, taf: null });
+  });
+
+  it('keeps the previous report for an airport the new response left out', () => {
+    const now = new Date((metar.obsTime + 3600) * 1000);
+    const previous = { fetchedAt: 'x', airports: { CYOW: { metar: { ...metar, icaoId: 'CYOW' }, taf: null } } };
+    const built = buildAviationFile(metars, tafs, ['CYKF', 'CYOW'], now, previous);
+    expect(built.airports.CYOW.metar?.icaoId).toBe('CYOW');
+    expect(built.airports.CYKF.metar).toEqual(metars[0]);
+  });
+
+  it('keeps previous TAFs when the TAF response is not a list', () => {
+    const now = new Date((metar.obsTime + 600) * 1000);
+    const previous = { fetchedAt: 'x', airports: { CYKF: { metar, taf } } };
+    const built = buildAviationFile(metars, { error: 'down' }, ['CYKF'], now, previous);
+    expect(built.airports.CYKF.taf).toEqual(taf);
+  });
+
+  it('drops a carried-over report once it is more than 6 hours old', () => {
+    const now = new Date((metar.obsTime + 7 * 3600) * 1000);
+    const previous = { fetchedAt: 'x', airports: { CYOW: { metar: { ...metar, icaoId: 'CYOW' }, taf } } };
+    const built = buildAviationFile(metars, tafs, ['CYKF', 'CYOW'], now, previous);
+    expect(built.airports.CYOW).toEqual({ metar: null, taf: null });
   });
 
   it('refuses to build a file when the service returned no METARs at all', () => {

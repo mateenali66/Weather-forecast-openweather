@@ -16,8 +16,18 @@ async function get(kind) {
   return res.json();
 }
 
-const [metars, tafs] = await Promise.all([get('metar'), get('taf')]);
-const file = buildAviationFile(metars, tafs, icaos, new Date());
+// The live file, so a partial response can fall back to the last good reports.
+async function previousFile() {
+  try {
+    const res = await fetch('https://metar.mateen.tech/data/aviation.json', { signal: AbortSignal.timeout(10000) });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+const [metars, tafs, previous] = await Promise.all([get('metar'), get('taf'), previousFile()]);
+const file = buildAviationFile(metars, tafs, icaos, new Date(), previous);
 await mkdir(new URL('../public/data/', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/data/aviation.json', import.meta.url), JSON.stringify(file));
 const withMetar = Object.values(file.airports).filter((a) => a.metar).length;
